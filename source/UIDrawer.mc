@@ -131,6 +131,30 @@ module UIDrawer {
         return centerY;
     }
 
+    // True when the dial bitmap is at least as large as the screen.
+    function dialCoversFrame(dialW, dialH, screenW, screenH) {
+        if (dialW == null || dialH == null || screenW == null || screenH == null) {
+            return false;
+        }
+        if (dialW <= 0 || dialH <= 0 || screenW <= 0 || screenH <= 0) {
+            return false;
+        }
+        return dialW >= screenW && dialH >= screenH;
+    }
+
+    function lowPowerDrawsDial() {
+        return true;
+    }
+
+    function dialOrigin(screenW, screenH, dialW, dialH, centerX, centerY) {
+        if (screenW == null || screenH == null || dialW == null || dialH == null || centerX == null || centerY == null) {
+            return [0, 0];
+        }
+        var x = (screenW - dialW) / 2 + (centerX - screenW / 2);
+        var y = (screenH - dialH) / 2 + (centerY - screenH / 2);
+        return [x.toNumber(), y.toNumber()];
+    }
+
     function getSlotScale(w) {
         if (w == 240) {
             return 240.0 / 260.0;
@@ -324,8 +348,6 @@ module UIDrawer {
     var _polyBuf5 = [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]];
 
     function drawConcentricRings(dc, now, dialBg, isLowPower, centerX, centerY) {
-        if (isLowPower) { return; } 
-
         var TWO_PI  = Math.PI * 2.0;
         var HALF_PI = Math.PI / 2.0;
         
@@ -333,12 +355,11 @@ module UIDrawer {
         var h = dc.getHeight();
         var scale = w / 260.0;
 
-        if (dialBg != null) {
+        if (dialBg != null && lowPowerDrawsDial()) {
             var bgW = dialBg.getWidth();
             var bgH = dialBg.getHeight();
-            var bgX = (w - bgW) / 2;
-            var bgY = (h - bgH) / 2;
-            dc.drawBitmap(bgX, bgY, dialBg);
+            var origin = dialOrigin(w, h, bgW, bgH, centerX, centerY);
+            dc.drawBitmap(origin[0], origin[1], dialBg);
         }
 
         dc.setPenWidth(4);

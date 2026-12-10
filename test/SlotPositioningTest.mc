@@ -176,4 +176,42 @@ class SlotPositioningTest {
         logger.debug("All 7 weekday arcs have safe clearance from all slot icons!");
         return true;
     }
+
+    (:test)
+    static function testFullScreenDialSkipsClear(logger as Test.Logger) as Lang.Boolean {
+        logger.debug("A full-screen dial covers the frame. The update still clears first; skipping that clear leaves the simulator blank.");
+        Test.assertMessage(UIDrawer.dialCoversFrame(280, 280, 280, 280), "Enduro 4 280 dial should cover the frame");
+        Test.assertMessage(UIDrawer.dialCoversFrame(260, 260, 260, 260), "260 dial should cover a 260 frame");
+        Test.assertMessage(!UIDrawer.dialCoversFrame(260, 260, 280, 280), "A smaller dial must still clear the uncovered margin");
+        Test.assertMessage(!UIDrawer.dialCoversFrame(280, 279, 280, 280), "A short dial must still clear");
+        Test.assertMessage(!UIDrawer.dialCoversFrame(0, 0, 280, 280), "A missing dial must clear");
+        return true;
+    }
+
+    (:test)
+    static function testDialStaysVisibleWhileAsleep(logger as Test.Logger) as Lang.Boolean {
+        logger.debug("Sleep still draws the dial. The burn-in shift moves it with the hands instead of leaving a cleared screen.");
+        Test.assertMessage(UIDrawer.lowPowerDrawsDial(), "Low power must keep the dial, month, and weekday marks");
+
+        var home = UIDrawer.dialOrigin(280, 280, 280, 280, 140, 140);
+        Test.assertEqualMessage(home[0], 0, "Centered 280 dial starts at x 0");
+        Test.assertEqualMessage(home[1], 0, "Centered 280 dial starts at y 0");
+
+        var shifted = UIDrawer.dialOrigin(280, 280, 280, 280, 138, 142);
+        Test.assertEqualMessage(shifted[0], -2, "AOD shift moves the dial with the hands on x");
+        Test.assertEqualMessage(shifted[1], 2, "AOD shift moves the dial with the hands on y");
+
+        var back = UIDrawer.dialOrigin(280, 280, 280, 280, 142, 138);
+        Test.assertEqualMessage(back[0], 2, "Opposite AOD shift is the inverse on x");
+        Test.assertEqualMessage(back[1], -2, "Opposite AOD shift is the inverse on y");
+
+        var rect = UIDrawer.dialOrigin(320, 360, 320, 320, 160, 180);
+        Test.assertEqualMessage(rect[0], 0, "320 dial stays horizontally centered on a 320x360 screen");
+        Test.assertEqualMessage(rect[1], 20, "320 dial keeps its vertical letterbox on a 360-tall screen");
+
+        var rectShift = UIDrawer.dialOrigin(320, 360, 320, 320, 158, 182);
+        Test.assertEqualMessage(rectShift[0], -2, "Letterboxed dial takes the same x shift");
+        Test.assertEqualMessage(rectShift[1], 22, "Letterboxed dial takes the same y shift");
+        return true;
+    }
 }

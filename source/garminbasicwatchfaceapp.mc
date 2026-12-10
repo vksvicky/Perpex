@@ -17,8 +17,10 @@ class GarminBasicWatchFaceApp extends Application.AppBase {
     }
 
     function onSettingsChanged() {
-        ThemeManager.invalidateCache();
-        WatchUi.requestUpdate();
+        // Drop cached property values so the new theme is read on the redraw
+        // the system already schedules. An extra requestUpdate clears and
+        // repaints the dial, which is the blank flash on a color change.
+        ThemeManager.invalidateProperties();
     }
 
     // ─────────────────────────────────────────────────────────────────────

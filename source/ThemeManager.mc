@@ -9,8 +9,12 @@ module ThemeManager {
     var _propCache = {};
     var _bmpCache = {};
 
-    function invalidateCache() {
+    function invalidateProperties() {
         _propCache = {};
+    }
+
+    function invalidateCache() {
+        invalidateProperties();
         _bmpCache = {};
     }
 

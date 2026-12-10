@@ -68,6 +68,8 @@ class GarminBasicWatchFaceView extends WatchUi.WatchFace {
         centerX = origCenterX + aodOffsetX;
         centerY = origCenterY + aodOffsetY;
 
+        // Always clear. Skipping this leaves the simulator buffer empty, which
+        // is a blank screen. The dial is drawn immediately after, in the same update.
         dc.setColor(COLOR_BG, COLOR_BG);
         dc.clear();
 

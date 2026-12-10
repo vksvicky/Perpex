@@ -3,30 +3,71 @@
 > **App Name**: Perpex  
 > **Category**: Watch Face  
 > **Target SDK**: Connect IQ SDK v9.2.0+  
-> **Supported Devices**: Fenix 7/7x/8, Enduro 3, Epix Gen 2/Pro, Venu 2/3, Forerunner 255/265/965 (260x260 to 454x454 resolution)  
+> **Supported Devices**: Fenix 7/7x/8, Enduro 3/4, Epix Gen 2/Pro, Venu 2/3, Forerunner 255/265/965 (260x260 to 454x454 resolution)  
 
 ---
 
 ## Store Listing Description
 
-### What's New (Release v1.0.0):
-Initial store release of Perpex Perpetual Calendar watch face featuring 7 customizable data slots, 6 accent themes, tactical night mode, and low-power AMOLED AOD burn-in protection.
+### What's New (Release v1.7.0):
+
+Perpex now works on the Enduro 4.
+
+The calendar dial stays on the screen when the watch sleeps, and changing the color no longer blanks the dial, the month, and the hands. (#11)
+
+Perpex is an analog watch face with a calendar on the dial. You can see the month, the date, and the day of the week at a glance. Six spots around the dial show the details you pick.
+
+To change anything, hold UP or MENU on the watch. You can also open the Connect IQ app, then My Device, My Watch Faces, Perpex, Settings.
+
+Colors: Vibrant Red, Teal, Warm Orange, Electric Green, Gold, or Pure White.
+
+Time: 12-hour with AM and PM, or 24-hour.
+
+Night mode: leave it off, let it follow sunset and sunrise, set your own hours, or keep it on. Night colors are red, amber, or green.
+
+Watches that stay on keep the calendar dial. The hands dim, and the second hand hides. (#11)
+
+What each spot can show:
+
+- Battery. The color shifts from green to yellow to red as the charge drops.
+- Heart rate
+- Steps
+- Progress toward your step goal
+- Active calories
+- Distance
+- Floors climbed
+- Active minutes
+- Stress
+- A digital clock
+- Unread notifications from your phone
+- Altitude
+- Barometer
+- Weather temperature, in Celsius or Fahrenheit
+- Weather. Choose rain chance, temperature, humidity, or wind.
+- Sunrise and sunset together, or sunrise only, or sunset only
+- Body Battery
+- Recovery time
+- VO2 max
+- Or hide that spot
+
+Weather comes from Garmin Connect on your phone. If your watch has been away from your phone, weather shows as unavailable until the next sync. Sunrise and sunset still use the last place your watch knew.
 
 ### Official Hero Banner (1440x720 Pixels)
 ![Perpex Hero Banner](images/store/hero_banner_1440x720.jpg)
 
 ### Short Description (Tagline):
-> High-performance tactical analog watch face featuring a mechanical perpetual calendar dial, 7 customizable data slots, low-power AMOLED AOD protection, and native on-watch settings.
+> Analog watch face with a calendar on the dial, six spots for the stats you choose, night mode, and colors you can change on the watch.
 
 ### Full Description:
-Perpex combines old-world mechanical watchmaking elegance with modern Garmin data technology. Designed for outdoorsmen, tactical operators, and daily fitness enthusiasts, Perpex delivers instant situational awareness on MIP and AMOLED Garmin displays.
+Perpex is an analog watch face with a calendar on the dial. The month, the date, and the day of the week stay in view while you check the rest of your day.
 
-KEY FEATURES:
-- Mechanical Perpetual Calendar Rings: Inner concentric rings tracking Month, Day of the Month, and Day of the Week.
-- 6 High-Contrast Tactical Color Themes: Vibrant Red, Teal & Cyan, Warm Orange, Electric Green, Gold & Yellow, Pure White.
-- Native On-Watch Customizer: Press UP/MENU to configure Theme Colors, Temperature Units (°C / °F), Night Mode, and Data Slot Metrics directly on your watch face.
-- Tactical Night Mode & Low-Power AOD: Burn-in protected low-power mode for AMOLED displays (Epix Gen 2, Fenix 8) with pitch-black OLED background and minimalist skeleton hands.
-- 7 Dynamic Data Slots: Customize metrics including Battery %, Heart Rate with active workout pulse animation, Step Counter & Goal Progress, Active Calories, Distance, Floors, Stress, Altitude, Barometer, Weather Temp & Condition, Sunrise & Sunset, and Body Battery.
+Hold UP or MENU on the watch to change the color, the time format, night mode, and the six spots around the dial. You can change the same settings in the Connect IQ app.
+
+Each spot can show battery, heart rate, steps and your step goal, active calories, distance, floors, active minutes, stress, a digital clock, unread notifications, altitude, barometer, weather, sunrise and sunset, Body Battery, recovery time, or VO2 max. You can also hide a spot.
+
+Night mode can follow sunset and sunrise, run on hours you choose, or stay on. On watches that keep the screen on, the calendar dial stays up, the hands dim, and the second hand hides. (#11)
+
+Perpex works on the Enduro 4, and on Fenix, Enduro, Epix, Venu, and Forerunner watches.
 
 ---
 

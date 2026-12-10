@@ -57,7 +57,7 @@ class TestMatrix {
             "35. Battery Charging Animation State",
 
             // Group D: Power & Vision Modes (36-40)
-            "36. Low-Power AOD Mode (Dimmed Gray, Hidden Dial BG)",
+            "36. Low-Power AOD Mode (Dimmed hands, dial stays, seconds hidden)",
             "37. Night Mode Red Theme Override",
             "38. Night Mode Green Theme Override",
             "39. Night Mode Orange Theme Override",
